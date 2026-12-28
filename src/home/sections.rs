@@ -146,7 +146,7 @@ pub(super) fn OpenSourceCopy() -> Element {
     rsx! {
         "Rvod 采用 "
         a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GPL-3.0 协议" }
-        " 开源，使用 Safe Rust 编写，内嵌 SQLite 3（WAL 模式）。支持完全去中心化运行，也可按需搭配独立调度与缓存服务。"
+        " 开源，使用 Rust 编写，内嵌 SQLite 3（WAL 模式）。支持去中心化运行，也可按需搭配独立调度服务。"
     }
 }
 
@@ -277,9 +277,9 @@ pub(super) fn ProductionFeatures() -> Element {
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "zero-unsafe-ci", "内存安全与完整测试" }
+                h3 { id: "ci-tests", "静态检查与完整测试" }
                 p {
-                    "全仓启用 #![forbid(unsafe_code)] 与 clippy -D warnings，包含 24 项覆盖 NAT、直播、Bridge、SQLite 与 QUIC 的集成测试。"
+                    "全仓通过 clippy -D warnings 静态检查，包含 24 项覆盖 NAT、直播、Bridge、SQLite 与 QUIC 的集成测试。"
                 }
             }
         }

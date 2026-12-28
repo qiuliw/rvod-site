@@ -2,7 +2,7 @@ use crate::content;
 use serde::Serialize;
 
 const SITE: &str = "https://rvod.dev";
-const DESCRIPTION: &str = "Rvod（任播）是 100% Safe Rust 编写的去中心化多源流媒体加速与多跳 P2P 直播引擎。支持全 NAT 韧性直连组网、通用委托拉取 Bridge、BLAKE3 逐片校验与本地标准 HTTP 206 / HLS 播放。";
+const DESCRIPTION: &str = "Rvod（任播）是使用 Rust 编写的去中心化多源流媒体加速与多跳 P2P 直播引擎。支持 NAT 穿透直连组网、群组委托拉取 Bridge、BLAKE3 逐片校验与本地标准 HTTP 206 / HLS 播放。";
 
 #[derive(Clone, PartialEq, Serialize)]
 pub struct Metadata {

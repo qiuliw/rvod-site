@@ -193,7 +193,7 @@ fn Footer() -> Element {
             }
             div { class: "footer-bottom wrap mono",
                 span { "© 2026 Rvod（任播） · GPL-3.0" }
-                span { class: "footer-status", i { class: "status-dot" } "100% Safe Rust · #![forbid(unsafe_code)]" }
+                span { class: "footer-status", i { class: "status-dot" } "Rust · QUIC · HTTP 206 & HLS" }
                 a { href: "https://github.com/qiuliw/rvod/blob/main/LICENSE", target: "_blank", rel: "noopener noreferrer", "GPL-3.0 License ↗" }
             }
         }

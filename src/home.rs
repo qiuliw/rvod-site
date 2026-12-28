@@ -18,7 +18,7 @@ pub fn Home() -> Element {
                         target: "_blank",
                         rel: "noopener noreferrer",
                         span { class: "release-tag", "v0.1" }
-                        "Safe Rust · 24/24 Tests Passing"
+                        "Rust · 24/24 Tests Passing"
                         span { "↗" }
                     }
                     p { class: "eyebrow hero-eyebrow",
