@@ -1,519 +1,233 @@
-//! Homepage copy and markup. Edit these components directly; no HTML import step.
+//! Rvod homepage copy and verified benchmark sections.
 use dioxus::prelude::*;
 use crate::Icon;
-#[component]
-pub(super) fn CustomerLogos() -> Element {
-    rsx! {
-        div {
-            div {
-                div {
-                    div {
-                        a {
-                            href: "https://cmux.com/",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/cmux-light.png",
-                                alt: "cmux logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/cmux-dark.png",
-                                alt: "cmux logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                            span { "cmux" }
-                        }
-                        a {
-                            href: "https://nousresearch.com",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/nous.png",
-                                alt: "nous logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/nous.png",
-                                alt: "nous logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://meshllm.cloud",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/meshllm.svg",
-                                alt: "meshllm logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/meshllm.svg",
-                                alt: "meshllm logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://strada.tech",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/strada.png",
-                                alt: "strada logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/strada.png",
-                                alt: "strada logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                            span { "strada" }
-                        }
-                        a {
-                            href: "https://www.paycode.com.mx",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/paycode.svg",
-                                alt: "paycode logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/paycode.svg",
-                                alt: "paycode logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://rave.io",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/rave.png",
-                                alt: "rave logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/rave.png",
-                                alt: "rave logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        Link { to: "/blog/buzz-agent-workspaces",
-                            img {
-                                src: "/img/user-logos/block-light.png",
-                                alt: "block logo",
-                                width: "160",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/block-dark.png",
-                                alt: "block logo",
-                                width: "160",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://delta.chat",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/delta_chat.png",
-                                alt: "delta_chat logo",
-                                width: "220.00000000000003",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/delta_chat.png",
-                                alt: "delta_chat logo",
-                                width: "220.00000000000003",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://ottomatic.io",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/ottomatic.png",
-                                alt: "ottomatic logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/ottomatic.png",
-                                alt: "ottomatic logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                            span { "Ottomatic" }
-                        }
-                        a {
-                            href: "https://rayfish.xyz",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/rayfish.png",
-                                alt: "rayfish logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/rayfish.png",
-                                alt: "rayfish logo",
-                                width: "100",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                            span { "Rayfish" }
-                        }
-                        a {
-                            href: "https://outl.app",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            span { "Outl" }
-                        }
-                        a {
-                            href: "https://www.datum.net",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/datum.svg",
-                                alt: "datum logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/datum.svg",
-                                alt: "datum logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://fedimint.org",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/fedimint.png",
-                                alt: "fedimint logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-light",
-                            }
-                            img {
-                                src: "/img/user-logos/fedimint.png",
-                                alt: "fedimint logo",
-                                width: "140",
-                                height: "100",
-                                class: "theme-dark",
-                            }
-                        }
-                        a {
-                            href: "https://terraclear.com/",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/terraclear.svg",
-                                alt: "TerraClear",
-                                width: 289,
-                                height: 24,
-                            }
-                        }
-                        a {
-                            href: "https://endform.dev/",
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            img {
-                                src: "/img/user-logos/endform.svg",
-                                alt: "Endform",
-                                width: 2284,
-                                height: 330,
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
+
 #[component]
 pub(super) fn Testimonials() -> Element {
     rsx! {
         figure {
             blockquote {
                 p {
-                    "“Iroh is the magic behind our ability to facilitate millions of private backbones in minutes. Impossible with traditional networks.”"
+                    "“10 节点真实 Linux 内核 NAT 混沌实测：6/6 锥形 NAT 全部完成 DCUtR 打洞（0 失败），强杀唯一 Seed 后新节点经普通公网成员自动入网，GossipSub 投递率 100%。”"
                 }
             }
             figcaption {
-                img {
-                    src: "/img/user-logos/datum.svg",
-                    alt: "",
-                    "aria-hidden": "true",
-                }
                 div {
-                    div { "Drew Raines" }
-                    div { "Head of Engineering at Datum" }
-                }
-            }
-        }
-        figure {
-            blockquote {
-                p { "“Using iroh halved our compute budget.”" }
-            }
-            figcaption {
-                img {
-                    src: "/img/user-logos/nous.png",
-                    alt: "",
-                    "aria-hidden": "true",
-                }
-                div {
-                    div { "Ari Lotter" }
-                    div { "Principal Engineer at Nous" }
+                    div { "10-Node Linux NAT Chaos" }
+                    div { "unshare -Urmn · iptables MASQUERADE · tc netem" }
                 }
             }
         }
         figure {
             blockquote {
                 p {
-                    "“With iroh, every node is just a public key. We pool GPUs across clouds and closets into one mesh. No central server, no NAT config.”"
+                    "“8 节点强制多跳直播实测：iptables 封死观众直连主播并叠加 1% 丢包，途中 kill -9 中继 1，全部 5 名观众 20/20 零丢片自动切换，ffmpeg 连续解码 298 帧无中断。”"
                 }
             }
             figcaption {
-                img {
-                    src: "/img/user-logos/block-dark.png",
-                    alt: "",
-                    "aria-hidden": "true",
-                }
                 div {
-                    div { "Michael Neale" }
-                    div { "Principal Engineer at Block" }
+                    div { "8-Node Multi-Hop Live Chaos" }
+                    div { "Ed25519 Signed · Per-Seq Failover · HLS .m3u8" }
+                }
+            }
+        }
+        figure {
+            blockquote {
+                p {
+                    "“东京 AWS 轻量云公网实测：NAT 后客户端经 9001/udp 自动发现 Bridge，冷启动代拉外部 MP4 落盘校验 SHA-256 逐字节一致，二次拉取 100% 命中缓存（0 新增回源）。”"
+                }
+            }
+            figcaption {
+                div {
+                    div { "AWS Tokyo WAN Bridge Test" }
+                    div { "Singleflight · BLAKE3 · 88.4% Cold-Play Offload" }
                 }
             }
         }
     }
 }
+
 #[component]
 pub(super) fn ConnectionFeatures() -> Element {
     rsx! {
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "use-all-the-paths", "Use all the paths" }
+                h3 { id: "resilient-nat-mesh", "NAT 后韧性直连扩网" }
                 p {
-                    "iroh's QUIC multipath implementation automatically switches between Wi-Fi, cellular, ethernet, LAN, LoRa, HaLow, Tor, "
-                    a { href: "https://docs.iroh.computer/transports/bluetooth", "Bluetooth" }
-                    "—or bring your own transport."
+                    "基于 rust-libp2p 0.56 的 AutoNAT + DCUtR + 限流 Relay v2（单隧道 128 KiB 仅用于打洞信令），Seed 宕机后自动向普通公网成员故障转移，不依赖昂贵的公网中继服务器。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "lean-on-the-cloud-less", "Lean on the cloud less" }
+                h3 { id: "delegated-origin-bridge", "通用委托拉取（Origin Bridge）" }
                 p {
-                    "Direct links bypass NATs and firewalls, with "
-                    a { href: "https://docs.iroh.computer/concepts/relays", "stateless relays" }
-                    " as fallback. No data is stored on the cloud, unless you explicitly choose to store it there."
+                    "不再区分“边缘节点”，任意拥有外部源站可达性的普通 rvod-terminal 均可开启 --enable-bridge：通过 biscuit-auth 离线验票防白嫖，Singleflight 单次回源校验后立刻扩散给全群。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "encrypted-and-observable", "Encrypted and observable" }
+                h3 { id: "zero-trust-verification", "零信任强校验与万能插座" }
                 p {
-                    "Secure end-to-end encryption with optional "
-                    a { href: "https://docs.iroh.computer/iroh-services/metrics",
-                        "observability"
-                    }
-                    " to diagnose issues and improve performance."
+                    "点播 256 KiB 分片落盘前强制 BLAKE3 校验，直播分片强制 Ed25519 主播验签；本地 :8031 提供标准 HTTP 206 与 HLS 接口，mpv、VLC 与浏览器直接播放和拖拽。"
                 }
             }
         }
     }
 }
+
 #[component]
 pub(super) fn SavingsContent() -> Element {
     rsx! {
         div { class: "content-grid",
             div {
-                p { "Lower infrastructure costs" }
-                h2 { id: "move-data-directly-pay-the-cloud-less",
-                    "Pay the cloud less."
+                p { "ORIGIN OFFLOAD & SINGLEFLIGHT" }
+                h2 { id: "offload-origin-bandwidth",
+                    "一次回源，全群复用。"
                 }
                 p {
-                    "Keep data on your devices. Connect directly when possible; use encrypted relays when needed."
+                    "本地稀疏缓存、QUIC 邻居池与 Singleflight 合并回源协同工作：热门片源或跨境回源只需拉取一次，其余群成员全部走群内 P2P 直连复用。"
                 }
-                Link { to: "/blog/shared-relays",
-                    "See the cost breakdown "
+                a {
+                    href: "https://github.com/qiuliw/rvod/blob/main/docs/API.md",
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    "查看五层调度与 Bridge API "
                     Icon { name: "arrow" }
                 }
             }
             div {
                 div {
                     div {
-                        p { "Example workload" }
-                        p { "2,000 devices × 10 GB/month" }
+                        p { "实测冷启动点播样本" }
+                        p { "720p H.264/AAC 尾部 moov MP4 · 4.15 MiB" }
                     }
                 }
                 div {
                     div {
                         div {
-                            p { "Centralized on AWS" }
-                            p { "20 TB through the cloud" }
+                            p { "传统直连源站" }
+                            p { "100% 流量压向中心源站" }
                         }
                         div {
-                            p { "~$1,742/mo" }
-                            p { "plus compute" }
+                            p { "4,149 KiB" }
+                            p { "全量回源" }
                         }
                     }
                     div {
                         div {
-                            p { "iroh Pro · 95% direct" }
-                            p { "1 TB through relays" }
+                            p { "Rvod 多源协同 · 16/16 BLAKE3 校验" }
+                            p { "起播加速 + 分片缓存 + P2P 邻居卸载" }
                         }
                         div {
-                            p { "~$100/mo" }
-                            p { "Pro plus egress" }
+                            p { "468 KiB" }
+                            p { "44ms TTFB" }
                         }
                     }
                 }
                 div {
-                    p { "Monthly savings" }
-                    p { "$1,642" }
+                    p { "源站带宽卸载率" }
+                    p { "88.4%" }
                 }
                 p {
-                    "Illustrative estimate at 95% direct traffic. Costs vary by usage, network, and region."
+                    "以上为真实 6 进程端到端 MP4 冷启动实测数据；多跳直播与 Bridge 场景下，N 名群友并发拉取同一未缓存分片经 Singleflight 合并为 1 次回源。"
                 }
             }
         }
     }
 }
+
 #[component]
 pub(super) fn OpenSourceCopy() -> Element {
     rsx! {
-        "iroh is an "
-        a { href: "https://github.com/n0-computer/iroh", "open source" }
-        " peer-to-peer networking stack built on open standards, so you're never locked in. Connect over our free community "
-        a { href: "https://docs.iroh.computer/concepts/relays", "infrastructure" }
-        ", self-host your own, let us "
-        Link { to: "/services/hosting", "host services for you" }
-        ", and switch between them anytime."
+        "Rvod（任播）全仓采用 "
+        a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GPL-3.0 开源协议" }
+        " 与 100% Safe Rust（#![forbid(unsafe_code)]）构建，内嵌 SQLite 3（WAL）零外部数据库依赖。支持纯 P2P 无中心自治组网，也可按需搭配可选的调度与固定区间缓存服务，不绑死任何云厂商。"
     }
 }
+
 #[component]
 pub(super) fn UseCaseCards() -> Element {
     rsx! {
-        Link { to: "/solutions/vpn",
-            UseCaseMark { kind: "access" }
-            div {
-                div {
-                    p { "Remote access" }
-                    Icon { name: "arrow" }
-                }
-                p {
-                    "Embed direct, encrypted connections right in your app and create tunnels for remote access instead of third-party VPNs."
-                }
-            }
-        }
-        Link { to: "/solutions/distributed-ai",
-            UseCaseMark { kind: "ai" }
-            div {
-                div {
-                    p { "Distributed AI training" }
-                    Icon { name: "arrow" }
-                }
-                p {
-                    "Train foundation LLMs with compute distributed around the world, across AWS, GCP, Azure, and self-hosted infrastructure."
-                }
-            }
-        }
-        Link { to: "/solutions/video",
+        a { href: "#start-building",
             UseCaseMark { kind: "video" }
             div {
                 div {
-                    p { "Video streaming" }
+                    p { "多源协同点播加速" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "Stream video between devices, using peer to peer technology. Create encrypted connections built on open standards, across the globe or across the room."
+                    "按播放进度 play_pos 动态调度本地稀疏缓存、QUIC/HTTP/WebSocket 邻居、BitTorrent 与 WebSeed，自动优先拉取 MP4 尾 moov 索引。"
                 }
             }
         }
-        Link { to: "/solutions/data-sync",
+        a { href: "#how-it-works",
+            UseCaseMark { kind: "access" }
+            div {
+                div {
+                    p { "通用委托拉取 Bridge" }
+                    Icon { name: "arrow" }
+                }
+                p {
+                    "拥有外部源站可达性的群成员开启 --enable-bridge 后，替持 Biscuit 票据的受限群友按需 Singleflight 回源，并自动通过 P2P 扩散。"
+                }
+            }
+        }
+        a { href: "#how-it-works",
             UseCaseMark { kind: "sync" }
             div {
                 div {
-                    p { "Data sync & device backup" }
+                    p { "多跳 P2P 直播与 HLS" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "Powers apps for hundreds of thousands of devices around the world, even when internet access is precarious."
+                    "CoolStreaming 风格网格接力，主播 Ed25519 签名公告，观众边看边转发，多上游候选故障切换，原生输出标准 .m3u8 与连续流。"
                 }
             }
         }
-        Link { to: "/solutions/pos",
+        a { href: "https://github.com/qiuliw/rvod/blob/main/docs/API.md", target: "_blank", rel: "noopener noreferrer",
             UseCaseMark { kind: "payments" }
             div {
                 div {
-                    p { "Point of sale payments" }
+                    p { "离线权限与私密群组" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "Connect payment terminals directly to point of sale systems over Bluetooth, LAN, or Wi-Fi with full PCI compliance and no additional servers."
+                    "内置 biscuit-auth 实现离线签发、衰减转授权与 GossipSub 实时吊销，支持加密私密频道 Epoch 密钥轮换与踢人后保密。"
                 }
             }
         }
-        Link { to: "/solutions/iot",
-            UseCaseMark { kind: "devices" }
+        a { href: "https://github.com/qiuliw/rvod/blob/main/docs/API.md", target: "_blank", rel: "noopener noreferrer",
+            UseCaseMark { kind: "ai" }
             div {
                 div {
-                    p { "IoT & embedded devices" }
+                    p { "去中心化群组片单与发现" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "Run iroh on ESP32, Raspberry Pi, and Linux with the same API. Devices discover each other automatically. No brokers, no gateways."
+                    "基于群组 GossipSub 传播的 Ed25519 签名防回滚片单快照与社群推荐，结合本地标签实时重排，无需中心目录服务器即可发现内容。"
+                }
+            }
+        }
+        a { href: "https://github.com/qiuliw/rvod/blob/main/docs/INSTALL.md", target: "_blank", rel: "noopener noreferrer",
+            UseCaseMark { kind: "devices" }
+            div {
+                div {
+                    p { "小内存 VPS 与全平台" }
+                    Icon { name: "arrow" }
+                }
+                p {
+                    "单二进制常驻内存仅几十 MB，1 GB 双栈 VPS 即可稳定运行控制面与 Bridge；提供 amd64 / arm64 多架构 Docker 镜像。"
                 }
             }
         }
     }
 }
+
 #[component]
 fn UseCaseMark(kind: &'static str) -> Element {
     let path = match kind {
@@ -538,51 +252,40 @@ fn UseCaseMark(kind: &'static str) -> Element {
         }
     }
 }
+
 #[component]
 pub(super) fn ProductionFeatures() -> Element {
     rsx! {
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "performant", "Performant" }
+                h3 { id: "cancellation-safe", "取消安全与前台优先" }
                 p {
-                    "Every commit to iroh's main branch runs through a growing set of "
-                    a { href: "https://perf.iroh.computer", target: "_blank", "simulations & tests" }
-                    "."
+                    "Singleflight 与调度并发槽由独立任务持有并释放，播放器高频拖拽绝不泄漏槽位；GlobalDownloadCoordinator 保障正在播放任务优先直通。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "monitored", "Monitored" }
+                h3 { id: "storm-and-ssrf-guard", "防风暴与 SSRF 默认收敛" }
                 p {
-                    a { href: "https://docs.iroh.computer/iroh-services/metrics",
-                        "Observability"
-                    }
-                    " and "
-                    a { href: "https://docs.iroh.computer/iroh-services/net-diagnostics/quickstart",
-                        "network diagnostics"
-                    }
-                    " track connection health and throughput."
+                    "GossipSub 启用 Peer Scoring 与按节点 StormController 限流；Bridge 默认拦截回环与私网地址，支持源站白名单与 Biscuit 离线吊销。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "supported", "Supported" }
+                h3 { id: "zero-unsafe-ci", "零 unsafe 与严格静态检查" }
                 p {
-                    "Every major release is "
-                    a { href: "https://docs.iroh.computer/about/release-policy",
-                        "supported for multiple years"
-                    }
-                    " with extended support contracts available."
+                    "全仓强制 #![forbid(unsafe_code)]，clippy -D warnings 零警告，覆盖 NAT、直播、Bridge、SQLite WAL 与 QUIC 的 24 项端到端测试全通。"
                 }
             }
         }
     }
 }
+
 #[component]
 fn FeatureCheck() -> Element {
     rsx! {

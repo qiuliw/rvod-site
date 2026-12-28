@@ -66,48 +66,34 @@ fn Shell() -> Element {
         a { class: "skip-link", href: "#content", "Skip to content" }
         header { class: "site-header",
             div { class: "nav-inner",
-                Link { to: Route::Home {}, class: "wordmark", "aria-label": "iroh home",
-                    img { src: "/img/logo/iroh-wordmark-purple.svg", alt: "iroh", width: 83, height: 32 }
+                Link { to: Route::Home {}, class: "wordmark", "aria-label": "Rvod home",
+                    img { src: "/img/logo/rvod-icon.svg", alt: "Rvod", width: 28, height: 34 }
+                    span { "Rvod" }
                     span { class: "brand-cursor", "_" }
                 }
                 nav { class: "desktop-nav", "aria-label": "Main navigation",
-                    details { summary { "Use cases" Icon { name: "chevron-down" } }
-                        div { class: "nav-menu",
-                            for (label, url) in [("Remote access","vpn"),("Distributed AI","distributed-ai"),("Video streaming","video"),("Data sync","data-sync"),("Payments & POS","pos"),("IoT & embedded","iot")] {
-                                Link { to: format!("/solutions/{url}"), "{label}" span { "↗" } }
-                            }
-                        }
-                    }
-                    details { summary { "Services" Icon { name: "chevron-down" } }
-                        div { class: "nav-menu",
-                            for (label,url) in [("Hosting","hosting"),("Observability","observability"),("Enterprise","enterprise")] {
-                                Link { to: format!("/services/{url}"), "{label}" span { "↗" } }
-                            }
-                        }
-                    }
-                    a { href: "https://docs.iroh.computer", "Docs" span { class: "external", "↗" } }
-                    Link { to: Route::Blog {}, "Blog" }
-                    Link { to: "/pricing", "Pricing" }
+                    a { href: "/#how-it-works", "韧性组网" }
+                    Link { to: Route::Protocols {}, "核心模块" }
+                    a { href: "/#start-building", "快速开始" }
+                    a { href: "/#solutions", "应用场景" }
+                    a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GitHub" span { class: "external", "↗" } }
                 }
                 div { class: "nav-actions",
                     button { class: "icon-button search-trigger", title: "Search the site", "aria-label": "Search the site", onclick: move |_| search_open.set(true), Icon { name: "search" } }
-                    a { class: "icon-button github-link", href: "https://github.com/n0-computer/iroh", "aria-label": "iroh on GitHub", Icon { name: "github" } }
+                    a { class: "icon-button github-link", href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "aria-label": "Rvod on GitHub", Icon { name: "github" } }
                     button { class: "icon-button theme-toggle", title: "Switch color theme", "aria-label": "Switch color theme", onclick: |_| { document::eval("window.iroh.toggleTheme()"); },
                         span { class: "theme-dark", Icon { name: "sun" } }
                         span { class: "theme-light", Icon { name: "moon" } }
                     }
-                    a { class: "button nav-cta", href: "https://services.iroh.computer?utm_source=website&utm_content=nav-signup", "Get started" span { "↗" } }
+                    a { class: "button nav-cta", href: "/#start-building", "立即部署" span { "↗" } }
                     details { class: "mobile-nav",
                         summary { "aria-label": "Open navigation", Icon { name: "menu" } }
                         nav { class: "nav-menu", "aria-label": "Mobile navigation",
-                            a { href: "/#solutions", "Use cases" }
-                            Link { to: "/services/hosting", "Hosting" }
-                            Link { to: "/services/observability", "Observability" }
-                            Link { to: "/services/enterprise", "Enterprise" }
-                            a { href: "https://docs.iroh.computer", "Documentation ↗" }
-                            Link { to: Route::Blog {}, "Blog" }
-                            Link { to: "/pricing", "Pricing" }
-                            Link { to: Route::Protocols {}, "Protocols" }
+                            a { href: "/#how-it-works", "韧性组网" }
+                            Link { to: Route::Protocols {}, "核心模块" }
+                            a { href: "/#start-building", "快速开始" }
+                            a { href: "/#solutions", "应用场景" }
+                            a { href: "https://github.com/qiuliw/rvod", "GitHub ↗" }
                         }
                     }
                 }
@@ -142,15 +128,40 @@ fn Footer() -> Element {
         footer { class: "site-footer",
             div { class: "footer-main wrap",
                 div { class: "footer-brand",
-                    Link { to: Route::Home {}, class: "wordmark", img { src: "/img/logo/iroh-wordmark-purple.svg", alt: "iroh", width: 94 } }
-                    p { "Less net work for networks." }
-                    a { class: "mono footer-made", href: "https://n0.computer", "A project by n0.computer ↗" }
+                    Link { to: Route::Home {}, class: "wordmark",
+                        img { src: "/img/logo/rvod-icon.svg", alt: "Rvod", width: 28, height: 34 }
+                        span { "Rvod" }
+                    }
+                    p { "Rvod（任播）— 去中心化多源流媒体加速与 P2P 直播引擎。" }
+                    a { class: "mono footer-made", href: "https://github.com/n0-computer/iroh.computer", target: "_blank", rel: "noopener noreferrer", "Site template adapted from n0-computer/iroh.computer (CC-BY 4.0) ↗" }
                 }
-                div { h3 { "Build" } a { href: "https://docs.iroh.computer", "Documentation ↗" } a { href: "https://github.com/n0-computer/iroh", "GitHub ↗" } Link { to: Route::Protocols {}, "Protocols" } Link { to: "/roadmap", "Roadmap" } }
-                div { h3 { "Learn" } Link { to: Route::Blog {}, "Blog" } a { href: "/docs/examples", "Examples" } a { href: "https://dumbpipe.dev", "dumbpipe ↗" } Link { to: "/sendme", "sendme" } Link { to: "/changelog", "Changelog" } }
-                div { h3 { "Connect" } a { href: "https://iroh.computer/discord", "Discord ↗" } a { href: "https://github.com/n0-computer/iroh/discussions", "Discussion ↗" } a { href: "https://twitter.com/iroh_n0", "Twitter ↗" } a { href: "https://bsky.app/profile/iroh.computer", "Bluesky ↗" } a { href: "https://mastodon.social/@n0iroh", "Mastodon ↗" } a { href: "https://www.youtube.com/@n0computer", "YouTube ↗" } }
+                div {
+                    h3 { "架构" }
+                    a { href: "/#how-it-works", "韧性直连组网" }
+                    Link { to: Route::Protocols {}, "4-Crate 模块" }
+                    a { href: "/#start-building", "快速部署" }
+                    a { href: "/#solutions", "应用场景" }
+                }
+                div {
+                    h3 { "文档" }
+                    a { href: "https://github.com/qiuliw/rvod/blob/main/docs/INSTALL.md", target: "_blank", rel: "noopener noreferrer", "安装指南 ↗" }
+                    a { href: "https://github.com/qiuliw/rvod/blob/main/docs/CONFIGURATION.md", target: "_blank", rel: "noopener noreferrer", "配置说明 ↗" }
+                    a { href: "https://github.com/qiuliw/rvod/blob/main/docs/API.md", target: "_blank", rel: "noopener noreferrer", "API 参考 ↗" }
+                    a { href: "https://github.com/qiuliw/rvod/blob/main/docs/ROADMAP.md", target: "_blank", rel: "noopener noreferrer", "演进路线图 ↗" }
+                }
+                div {
+                    h3 { "联系" }
+                    a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GitHub ↗" }
+                    a { href: "https://github.com/qiuliw/rvod/issues", target: "_blank", rel: "noopener noreferrer", "Issues ↗" }
+                    a { href: "https://github.com/qiuliw/rvod/discussions", target: "_blank", rel: "noopener noreferrer", "Discussions ↗" }
+                    a { href: "mailto:qiuliweia@gmail.com", "qiuliweia@gmail.com" }
+                }
             }
-            div { class: "footer-bottom wrap mono", span { "© 2026 n0, inc." } span { class: "footer-status", i { class: "status-dot" } "Built in the open." } Link { to: "/legal", "Privacy & terms ↗" } }
+            div { class: "footer-bottom wrap mono",
+                span { "© 2026 Rvod（任播） · GPL-3.0" }
+                span { class: "footer-status", i { class: "status-dot" } "100% Safe Rust · #![forbid(unsafe_code)]" }
+                a { href: "https://github.com/qiuliw/rvod/blob/main/LICENSE", target: "_blank", rel: "noopener noreferrer", "GPL-3.0 License ↗" }
+            }
         }
     }
 }

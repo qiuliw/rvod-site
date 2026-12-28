@@ -101,11 +101,11 @@ pub fn Network() -> Element {
 }
 
 const TRANSPORTS: [(&str, &str, &str, &str); 5] = [
-    ("ble", "BLE", "M80 190 C155 190 135 60 270 60 S430 240 520 190", "Bluetooth nearby"),
-    ("lan", "LAN", "M80 190 C170 290 175 120 300 120 S440 75 520 190", "Across the local network"),
-    ("lora", "LoRa", "M80 190 C195 110 210 190 300 190 S435 270 520 190", "Direct over LoRa"),
-    ("cellular", "Cellular", "M80 190 C165 80 175 260 300 260 S445 320 520 190", "Direct over cellular"),
-    ("relay", "Relay", "M80 190 C160 190 140 325 300 325 S440 190 520 190", "An encrypted relay fallback"),
+    ("ble", "QUIC Direct", "M80 190 C155 190 135 60 270 60 S430 240 520 190", "DCUtR 打洞直连 · 256 KiB BLAKE3"),
+    ("lan", "Origin Bridge", "M80 190 C170 290 175 120 300 120 S440 75 520 190", "Singleflight 委托回源 + 群内扩散"),
+    ("lora", "Multi-Hop Live", "M80 190 C195 110 210 190 300 190 S435 270 520 190", "Ed25519 签名多跳接力 · 标准 HLS"),
+    ("cellular", "BT / WebSeed", "M80 190 C165 80 175 260 300 260 S445 320 520 190", "librqbit + BEP 19 Range 混合补齐"),
+    ("relay", "Relay v2", "M80 190 C160 190 140 325 300 325 S440 190 520 190", "128 KiB 限流中继（仅用于打洞信令）"),
 ];
 
 #[component]
@@ -114,9 +114,9 @@ pub fn AdaptivePaths() -> Element {
     let (name, label, _, description) = TRANSPORTS[active()];
     rsx! {
         figure { class: "adaptive-paths", "data-active": name, "data-playing": playing(),
-            "aria-label": "Five possible paths between the same two devices",
-            div { class: "adaptive-heading", span { "A few ways to stay in touch" } }
-            div { class: "adaptive-scene", role: "img", "aria-label": "BLE, LAN, LoRa, cellular, and relay connect two devices. The highlighted path is {label}.",
+            "aria-label": "Rvod 五条自适应传输路径",
+            div { class: "adaptive-heading", span { "五条自适应数据与信令路径" } }
+            div { class: "adaptive-scene", role: "img", "aria-label": "QUIC Direct, Origin Bridge, Multi-Hop Live, BT/WebSeed, and Relay v2. Highlighted: {label}.",
                 svg { view_box: "0 0 600 380", fill: "none", "aria-hidden": "true",
                     for (i, (transport, _, route, _)) in TRANSPORTS.iter().enumerate() {
                         g { class: "adaptive-route transport-{transport}", "data-selected": active() == i,

@@ -1,0 +1,10 @@
+services:
+  rvod-site:
+    image: nginx:alpine
+    container_name: rvod-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7575:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

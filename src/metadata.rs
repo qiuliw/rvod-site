@@ -1,8 +1,8 @@
 use crate::content;
 use serde::Serialize;
 
-const SITE: &str = "https://iroh.computer";
-const DESCRIPTION: &str = "Add peer-to-peer connectivity to your app, agent, or workflow. IP addresses break, dial keys instead.";
+const SITE: &str = "https://rvod.dev";
+const DESCRIPTION: &str = "Rvod（任播）是 100% Safe Rust 编写的去中心化多源流媒体加速与多跳 P2P 直播引擎。支持全 NAT 韧性直连组网、通用委托拉取 Bridge、BLAKE3 逐片校验与本地标准 HTTP 206 / HLS 播放。";
 
 #[derive(Clone, PartialEq, Serialize)]
 pub struct Metadata {
@@ -28,23 +28,23 @@ pub fn for_path(path: &str) -> Metadata {
         .iter()
         .find(|p| path == format!("/proto/{}", p.slug));
     let (title, description) = match path {
-        "/" => ("iroh — Less net work for networks".into(), DESCRIPTION),
+        "/" => ("Rvod（任播）— 去中心化流媒体加速与 P2P 直播引擎".into(), DESCRIPTION),
         "/auth" => (
-            "iroh-auth — Secrets, in the right hands".into(),
-            "Secrets and encryption management built for distributed, edge, and peer-to-peer networks. Store secrets, keep encryption keys protected, and delegate precisely scoped access to apps and devices.",
+            "Rvod Biscuit Auth — 离线能力委派与吊销".into(),
+            "基于 biscuit-auth 的去中心化离线权限校验、衰减转授权与 GossipSub 吊销。",
         ),
         "/blog" => (
-            "Blog — iroh".into(),
-            "Articles related to iroh use & development.",
+            "工程笔记 — Rvod（任播）".into(),
+            "Rvod 架构演进、NAT 混沌测试与多跳直播实测记录。",
         ),
         "/proto" => (
-            "Protocols — iroh".into(),
-            "Explore the protocols and projects built on iroh's direct connections.",
+            "核心模块 — Rvod（任播）".into(),
+            "探索 Rvod 的 4-Crate 无头 Rust 架构与去中心化传输协议。",
         ),
         _ if page.is_some() => {
             let p = page.unwrap();
             (
-                format!("{} — iroh", p.title),
+                format!("{} — Rvod", p.title),
                 if p.description.is_empty() {
                     DESCRIPTION
                 } else {
@@ -54,11 +54,11 @@ pub fn for_path(path: &str) -> Metadata {
         }
         _ if protocol.is_some() => {
             let p = protocol.unwrap();
-            (format!("{} — iroh", p.title), p.tagline.as_str())
+            (format!("{} — Rvod", p.title), p.tagline.as_str())
         }
         _ => (
-            "Page not found — iroh".into(),
-            "The page may have moved. Let's get you back on the network.",
+            "页面未找到 — Rvod".into(),
+            "该页面可能已移动，返回首页重新连接网络。",
         ),
     };
     let found = matches!(path, "/" | "/blog" | "/proto" | "/auth") || page.is_some() || protocol.is_some();
@@ -79,7 +79,7 @@ pub fn for_path(path: &str) -> Metadata {
     tag("name", "description", description);
     tag("property", "og:title", &title);
     tag("property", "og:description", description);
-    tag("property", "og:site_name", "iroh");
+    tag("property", "og:site_name", "Rvod（任播）");
     tag(
         "property",
         "og:type",

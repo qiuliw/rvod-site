@@ -1,190 +1,73 @@
-//! Editable snippets used by the Dioxus site.
+//! Rvod quick-start & deployment snippets.
 use super::Snippet;
 
 pub(super) fn load() -> Vec<Snippet> {
     vec![
         Snippet {
-            title: "Swift".into(),
-            label: "App.swift".into(),
-            language: "swift".into(),
-            code: r###"import IrohLib
+            title: "Docker".into(),
+            label: "docker-compose.prod.yml".into(),
+            language: "bash".into(),
+            code: r###"# 1. 启动 Tracker (:8081) + 本地网关 (:8031) + libp2p (:9001/udp)
+docker compose -f docker-compose.prod.yml up -d
 
-@main
-struct App {
-    static func main() async throws {
-        // Dial a peer and echo a message over a bidirectional stream.
-        let endpoint = try await Endpoint.bind(
-            options: EndpointOptions(preset: presetN0())
-        )
+# 2. 验证服务与 P2P 控制面状态
+curl http://127.0.0.1:8031/health
+curl http://127.0.0.1:8031/p2p/status | jq
 
-        let conn = try await endpoint.connect(addr: serverAddr, alpn: ALPN)
-        let bi = try await conn.openBi()
-
-        try await bi.send().writeAll(buf: Data("hello iroh".utf8))
-        try await bi.send().finish()
-
-        let echoed = try await bi.recv().readToEnd(sizeLimit: 64)
-        print(String(decoding: echoed, as: UTF8.self))
-    }
-}"###
+# 3. 用任意播放器直接打开点播或直播流
+mpv http://127.0.0.1:8031/stream/<content_hash>
+vlc http://127.0.0.1:8031/live/<channel>/index.m3u8"###
                 .into(),
         },
         Snippet {
-            title: "Rust".into(),
-            label: "main.rs".into(),
-            language: "rust".into(),
-            code: r###"use anyhow::Result;
-use iroh::{Endpoint, endpoint::presets};
+            title: "NAT Mesh".into(),
+            label: "nat-mesh.sh".into(),
+            language: "bash".into(),
+            code: r###"# 节点 A：公网引导节点（VPS / 云服务器）
+rvod-terminal \
+  --bind 0.0.0.0:8031 \
+  --public-endpoint http://<PUBLIC_IP>:8031 \
+  --p2p-listen /ip4/0.0.0.0/udp/9001/quic-v1 \
+  --p2p-external-addr /ip4/<PUBLIC_IP>/udp/9001/quic-v1
 
-#[tokio::main]
-async fn main() -> Result<()> {
-    // Dial a peer and echo a message over a bidirectional stream.
-    let endpoint = Endpoint::bind(presets::N0).await?;
-
-    let conn = endpoint.connect(server_addr, ALPN).await?;
-    let (mut send, mut recv) = conn.open_bi().await?;
-
-    send.write_all(b"hello iroh").await?;
-    send.finish()?;
-
-    let echoed = recv.read_to_end(64).await?;
-    println!("{}", String::from_utf8_lossy(&echoed));
-    Ok(())
-}"###
+# 节点 B：家用 NAT 后普通节点（自动完成 DCUtR 打洞直连）
+rvod-terminal \
+  --bind 127.0.0.1:8031 \
+  --p2p-bootstrap /ip4/<PUBLIC_IP>/udp/9001/quic-v1/p2p/<PEER_ID>"###
                 .into(),
         },
         Snippet {
-            title: "JavaScript".into(),
-            label: "index.js".into(),
-            language: "javascript".into(),
-            code: r###"const { Endpoint } = require('@number0/iroh')
+            title: "Origin Bridge".into(),
+            label: "bridge.sh".into(),
+            language: "bash".into(),
+            code: r###"# 开启群组委托拉取（Biscuit 离线验票 + Singleflight 单次回源 + P2P 扩散）
+rvod-terminal \
+  --bind 0.0.0.0:8031 \
+  --public-endpoint http://<PUBLIC_IP>:8031 \
+  --p2p-listen /ip4/0.0.0.0/udp/9001/quic-v1 \
+  --p2p-external-addr /ip4/<PUBLIC_IP>/udp/9001/quic-v1 \
+  --enable-bridge \
+  --bridge-group film-club \
+  --bridge-owner-pubkey <OWNER_BISCUIT_PUBKEY_HEX>
 
-async function main() {
-  // Dial a peer and echo a message over a bidirectional stream.
-  const builder = Endpoint.builder()
-  builder.applyN0()
-  const endpoint = await builder.bind()
-
-  const conn = await endpoint.connect(serverAddr, ALPN)
-  const bi = await conn.openBi()
-
-  await bi.send.writeAll(Array.from(Buffer.from('hello iroh')))
-  await bi.send.finish()
-
-  const echoed = await bi.recv.readToEnd(64)
-  console.log(Buffer.from(echoed).toString())
-}
-
-main()"###
+# 查看本地通过 GossipSub 自动发现的群组 Bridge 节点
+curl -s "http://127.0.0.1:8031/bridge/peers?group=film-club" | jq"###
                 .into(),
         },
         Snippet {
-            title: "Kotlin".into(),
-            label: "Main.kt".into(),
-            language: "kotlin".into(),
-            code: r###"import computer.iroh.*
-import kotlinx.coroutines.runBlocking
+            title: "P2P Live".into(),
+            label: "live.sh".into(),
+            language: "bash".into(),
+            code: r###"# 主播端：推送 TS 分片（自动 Ed25519 签名并经 GossipSub 广播）
+curl -X POST --data-binary @seg001.ts \
+  http://127.0.0.1:8031/live/push/demo_room
 
-fun main() = runBlocking {
-    // Dial a peer and echo a message over a bidirectional stream.
-    val endpoint = Endpoint.bind(EndpointOptions(preset = presetN0()))
+# 观众端：订阅频道（自动多跳拉片与多上游故障切换）
+curl -X POST http://127.0.0.1:8031/live/subscribe/demo_room
 
-    val conn = endpoint.connect(serverAddr, ALPN)
-    val bi = conn.openBi()
-
-    bi.send().writeAll("hello iroh".toByteArray())
-    bi.send().finish()
-
-    val echoed = bi.recv().readToEnd(64u)
-    println(String(echoed))
-}"###
-                .into(),
-        },
-        Snippet {
-            title: "Python".into(),
-            label: "main.py".into(),
-            language: "python".into(),
-            code: r###"import asyncio
-from iroh import Endpoint, EndpointOptions, preset_n0
-
-async def main():
-    # Dial a peer and echo a message over a bidirectional stream.
-    endpoint = await Endpoint.bind(EndpointOptions(preset=preset_n0()))
-
-    conn = await endpoint.connect(server_addr, ALPN)
-    bi = await conn.open_bi()
-
-    await bi.send().write_all(b"hello iroh")
-    await bi.send().finish()
-
-    echoed = await bi.recv().read_to_end(64)
-    print(echoed.decode())
-
-asyncio.run(main())"###
-                .into(),
-        },
-        Snippet {
-            title: "Go".into(),
-            label: "main.go".into(),
-            language: "go".into(),
-            code: r###"package main
-
-import (
-	"fmt"
-
-	iroh "git.coopcloud.tech/decentral1se/iroh-go"
-)
-
-func main() {
-	// Dial a peer and echo a message over a bidirectional stream.
-	preset := iroh.PresetN0()
-	endpoint, _ := iroh.EndpointBind(iroh.EndpointOptions{Preset: &preset})
-
-	conn, _ := endpoint.Connect(serverAddr, ALPN)
-	stream, _ := conn.OpenBi()
-
-	stream.Send().WriteAll([]byte("hello iroh"))
-	stream.Send().Finish()
-
-	echoed, _ := stream.Recv().ReadToEnd(64)
-	fmt.Println(string(echoed))
-}"###
-                .into(),
-        },
-        Snippet {
-            title: "C".into(),
-            label: "main.c".into(),
-            language: "c".into(),
-            code: r###"#include <stdio.h>
-#include <string.h>
-#include "irohnet.h"
-
-int main(void) {
-    // Dial a peer and echo a message over a bidirectional stream.
-    EndpointConfig_t config = endpoint_config_default();
-    endpoint_config_add_alpn(&config, ALPN);
-
-    Endpoint_t *ep = endpoint_default();
-    endpoint_bind(&config, NULL, NULL, &ep);
-
-    Connection_t *conn = connection_default();
-    endpoint_connect(&ep, ALPN, serverAddr, &conn);
-
-    SendStream_t *send = send_stream_default();
-    RecvStream_t *recv = recv_stream_default();
-    connection_open_bi(&conn, &send, &recv);
-
-    char *msg = "hello iroh";
-    slice_ref_uint8_t data = { .ptr = (uint8_t *)msg, .len = strlen(msg) };
-    send_stream_write(&send, data);
-    send_stream_finish(send);
-
-    uint8_t buf[64];
-    slice_mut_uint8_t out = { .ptr = buf, .len = 64 };
-    int n = recv_stream_read(&recv, out);
-    printf("%.*s\n", n, buf);
-    return 0;
-}"###
+# 使用 VLC / mpv / Safari 播放标准 HLS 或低延迟连续流
+vlc http://127.0.0.1:8031/live/demo_room/index.m3u8
+mpv http://127.0.0.1:8031/live/follow/demo_room"###
                 .into(),
         },
     ]

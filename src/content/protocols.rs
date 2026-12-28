@@ -1,71 +1,39 @@
-//! Editable protocols used by the Dioxus site.
+//! Rvod 4-Crate workspace modules & core protocols.
 use super::Protocol;
 
 pub(super) fn load() -> Vec<Protocol> {
     vec![
-        // Import metadata: {"featured": 1, "icon": "iconOpen", "version": "v0.35.0"}
         Protocol {
-            title: "Blobs".into(),
-            tagline: "Resumable, verifiable data transfer".into(),
-            slug: "iroh-blobs".into(),
-            repository: "https://github.com/n0-computer/iroh-blobs".into(),
-            href: "https://docs.iroh.computer/protocols/blobs/".into(),
-            documentation: "https://docs.rs/iroh-blobs/latest/iroh_blobs/".into(),
+            title: "rvod-p2p".into(),
+            tagline: "NAT-Safe 去中心化控制面：rust-libp2p QUIC / AutoNAT / DCUtR / GossipSub / biscuit-auth 与 Bridge 发现。".into(),
+            slug: "rvod-p2p".into(),
+            repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-p2p".into(),
+            href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-p2p".into(),
+            documentation: "https://github.com/qiuliw/rvod/blob/main/docs/DEVELOPMENT.md".into(),
         },
-        // Import metadata: {"featured": 2, "icon": "iconPlatforms", "version": "v0.35.0"}
         Protocol {
-            title: "Gossip".into(),
-            tagline: "Broadcast messages to groups of endpoints by topic.".into(),
-            slug: "iroh-gossip".into(),
-            repository: "https://github.com/n0-computer/iroh-gossip".into(),
-            href: "https://docs.iroh.computer/connecting/gossip/".into(),
-            documentation: "https://docs.rs/iroh-gossip/latest/iroh_gossip/".into(),
+            title: "rvod-terminal".into(),
+            tagline: "本地 :8031 HTTP 206 / HLS 流媒体网关、五层点播调度、多跳 P2P 直播与 --enable-bridge 委托拉取。".into(),
+            slug: "rvod-terminal".into(),
+            repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-terminal".into(),
+            href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-terminal".into(),
+            documentation: "https://github.com/qiuliw/rvod/blob/main/docs/API.md".into(),
         },
-        // Import metadata: {"featured": 3, "icon": "iconFaster", "version": "v0.35.0"}
         Protocol {
-            title: "Documents".into(),
-            tagline: "Realtime, multiwriter, key-value sync".into(),
-            slug: "iroh-docs".into(),
-            repository: "https://github.com/n0-computer/iroh-docs".into(),
-            href: "https://docs.iroh.computer/protocols/kv-crdts/".into(),
-            documentation: "https://docs.rs/iroh-docs/latest/iroh_docs/".into(),
+            title: "rvod-proto".into(),
+            tagline: "256 KiB BLAKE3 Manifest、rvod:// 内容寻址 URI、五层遥测结构与双 STUN / UPnP 原语。".into(),
+            slug: "rvod-proto".into(),
+            repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-proto".into(),
+            href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-proto".into(),
+            documentation: "https://github.com/qiuliw/rvod/blob/main/docs/CONFIGURATION.md".into(),
         },
-        // Import metadata: {"icon": "", "version": "v0.1.0"}
         Protocol {
-            title: "iroh-roq".into(),
-            tagline: "RTP over QUIC implemented as iroh protocol".into(),
-            slug: "iroh-roq".into(),
-            repository: "https://github.com/n0-computer/iroh-roq".into(),
-            href: "https://docs.iroh.computer/protocols/roq/".into(),
-            documentation: "https://docs.rs/iroh-roq/latest/iroh_roq/".into(),
-        },
-        // Import metadata: {"icon": "", "version": "v0.1.5"}
-        Protocol {
-            title: "Godot iroh".into(),
-            tagline: "A peer-to-peer multiplayer extension for Godot based on Iroh.".into(),
-            slug: "godot-iroh".into(),
-            repository: "https://github.com/tipragot/godot-iroh".into(),
-            href: "https://github.com/tipragot/godot-iroh".into(),
-            documentation: "https://godotengine.org/asset-library/asset/3948".into(),
-        },
-        // Import metadata: {"icon": "", "readmePath": "content-discovery/README.md", "version": "v0.1.0"}
-        Protocol {
-            title: " Iroh Content Discovery".into(),
-            tagline: "A protocol to communicate with a content tracker for iroh-blobs.".into(),
-            slug: "iroh-content-discovery".into(),
-            repository: "https://github.com/n0-computer/iroh-experiments/".into(),
-            href: "https://github.com/n0-computer/iroh-experiments/".into(),
-            documentation: "https://docs.rs/iroh-content-discovery/latest/iroh_content_discovery/"
-                .into(),
-        },
-        // Import metadata: {"icon": "", "version": "v0.2.0"}
-        Protocol {
-            title: "Iroh ping".into(),
-            tagline: "A minimal protocol to ping iroh endpoints.".into(),
-            slug: "iroh-ping".into(),
-            repository: "https://github.com/n0-computer/iroh-ping".into(),
-            href: "https://docs.iroh.computer/quickstart/".into(),
-            documentation: "https://docs.rs/iroh-ping/latest/iroh_ping/".into(),
+            title: "rvod-server".into(),
+            tagline: "可选独立服务端：rvod-tracker 全局调度、rvod-edge 固定区间缓存（808 Need Cache）与自托管中继。".into(),
+            slug: "rvod-server".into(),
+            repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-server".into(),
+            href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-server".into(),
+            documentation: "https://github.com/qiuliw/rvod/blob/main/docs/INSTALL.md".into(),
         },
     ]
 }
