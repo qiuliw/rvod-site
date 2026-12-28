@@ -13,7 +13,7 @@ pub(super) fn load() -> Vec<Protocol> {
         },
         Protocol {
             title: "rvod-terminal".into(),
-            tagline: "本地 :8031 HTTP 206 / HLS 流媒体网关、五层点播调度、多跳 P2P 直播与 --enable-bridge 委托拉取。".into(),
+            tagline: "本地 :8031 HTTP 206 / HLS 流媒体网关、多源点播调度、多跳 P2P 直播与 --enable-bridge 委托桥接。".into(),
             slug: "rvod-terminal".into(),
             repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-terminal".into(),
             href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-terminal".into(),
@@ -21,7 +21,7 @@ pub(super) fn load() -> Vec<Protocol> {
         },
         Protocol {
             title: "rvod-proto".into(),
-            tagline: "256 KiB BLAKE3 Manifest、rvod:// 内容寻址 URI、五层遥测结构与双 STUN / UPnP 原语。".into(),
+            tagline: "256 KiB BLAKE3 Manifest、rvod:// 内容寻址 URI、P2P 遥测结构与双 STUN / UPnP 原语。".into(),
             slug: "rvod-proto".into(),
             repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-proto".into(),
             href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-proto".into(),
