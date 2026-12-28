@@ -67,8 +67,7 @@ fn Shell() -> Element {
         header { class: "site-header",
             div { class: "nav-inner",
                 Link { to: Route::Home {}, class: "wordmark", "aria-label": "Rvod home",
-                    img { src: "/img/logo/rvod-icon.svg", alt: "R", width: 24, height: 29 }
-                    span { "vod" }
+                    RvodWordmark {}
                 }
                 nav { class: "desktop-nav", "aria-label": "Main navigation",
                     a { href: "/#how-it-works", "网络传输" }
@@ -105,6 +104,43 @@ fn Shell() -> Element {
     }
 }
 #[component]
+fn RvodWordmark() -> Element {
+    rsx! {
+        svg {
+            class: "rvod-wordmark-svg",
+            view_box: "0 0 340 112",
+            width: 102,
+            height: 34,
+            fill: "none",
+            "aria-label": "Rvod",
+            g {
+                transform: "translate(-14, -4) scale(0.51)",
+                stroke: "var(--accent)",
+                stroke_width: "14",
+                stroke_linecap: "round",
+                stroke_linejoin: "round",
+                fill: "none",
+                path { d: "M 46 210 L 46 82 A 62 62 0 0 1 108 20 A 56 56 0 0 1 164 76 A 50 50 0 0 1 114 126 A 44 44 0 0 1 70 82 A 38 38 0 0 1 108 44 A 32 32 0 0 1 140 76 A 26 26 0 0 1 114 102 A 20 20 0 0 1 94 82 A 14 14 0 0 1 108 68 A 8 8 0 0 1 116 76" }
+                path { d: "M 74 128 Q 96 180 156 198" }
+                path { d: "M 68 158 Q 84 188 118 204" }
+                path { d: "M 64 188 Q 72 199 88 210" }
+            }
+            g {
+                stroke: "currentColor",
+                stroke_width: "11",
+                stroke_linecap: "round",
+                stroke_linejoin: "round",
+                fill: "none",
+                path { d: "M 86 44 L 114 101 L 142 44" }
+                circle { cx: "194", cy: "72.5", r: "28.5" }
+                circle { cx: "278", cy: "72.5", r: "28.5" }
+                path { d: "M 306.5 16 L 306.5 101" }
+            }
+        }
+    }
+}
+
+#[component]
 fn Icon(name: &'static str) -> Element {
     let path = match name {
         "chevron-down" => "M6 9l6 6 6-6",
@@ -128,8 +164,7 @@ fn Footer() -> Element {
             div { class: "footer-main wrap",
                 div { class: "footer-brand",
                     Link { to: Route::Home {}, class: "wordmark",
-                        img { src: "/img/logo/rvod-icon.svg", alt: "R", width: 24, height: 29 }
-                        span { "vod" }
+                        RvodWordmark {}
                     }
                     p { "去中心化流媒体加速与 P2P 直播引擎。" }
                     a { class: "mono footer-made", href: "https://github.com/n0-computer/iroh.computer", target: "_blank", rel: "noopener noreferrer", "Site template adapted from n0-computer/iroh.computer (CC-BY 4.0) ↗" }
