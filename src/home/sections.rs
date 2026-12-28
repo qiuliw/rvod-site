@@ -1,4 +1,4 @@
-//! Rvod homepage copy and verified benchmark sections.
+//! Rvod homepage sections.
 use dioxus::prelude::*;
 use crate::Icon;
 
@@ -8,39 +8,39 @@ pub(super) fn Testimonials() -> Element {
         figure {
             blockquote {
                 p {
-                    "“10 节点真实 Linux 内核 NAT 混沌实测：6/6 锥形 NAT 全部完成 DCUtR 打洞（0 失败），强杀唯一 Seed 后新节点经普通公网成员自动入网，GossipSub 投递率 100%。”"
+                    "10 节点 Linux 网络命名空间 NAT 测试：6/6 锥形 NAT 完成 DCUtR 打洞，移除引导节点后新节点通过公网成员接入，GossipSub 投递率 100%。"
                 }
             }
             figcaption {
                 div {
-                    div { "10-Node Linux NAT Chaos" }
-                    div { "unshare -Urmn · iptables MASQUERADE · tc netem" }
+                    div { "NAT 穿透测试" }
+                    div { "iptables MASQUERADE · tc netem" }
                 }
             }
         }
         figure {
             blockquote {
                 p {
-                    "“8 节点强制多跳直播实测：iptables 封死观众直连主播并叠加 1% 丢包，途中 kill -9 中继 1，全部 5 名观众 20/20 零丢片自动切换，ffmpeg 连续解码 298 帧无中断。”"
+                    "8 节点多跳直播测试：限制观众直连主播并注入 1% 丢包，中途终止中继节点 1，5 名观众自动切换上游，20/20 分片完整解码。"
                 }
             }
             figcaption {
                 div {
-                    div { "8-Node Multi-Hop Live Chaos" }
-                    div { "Ed25519 Signed · Per-Seq Failover · HLS .m3u8" }
+                    div { "多跳直播故障切换" }
+                    div { "Ed25519 · HLS .m3u8" }
                 }
             }
         }
         figure {
             blockquote {
                 p {
-                    "“东京 AWS 轻量云公网实测：NAT 后客户端经 9001/udp 自动发现 Bridge，冷启动代拉外部 MP4 落盘校验 SHA-256 逐字节一致，二次拉取 100% 命中缓存（0 新增回源）。”"
+                    "公网 Bridge 转发测试：NAT 后节点通过 9001/udp 发现上游 Bridge，首次代拉外部 MP4 校验 SHA-256 一致，二次请求全部命中本地缓存。"
                 }
             }
             figcaption {
                 div {
-                    div { "AWS Tokyo WAN Bridge Test" }
-                    div { "Singleflight · BLAKE3 · 88.4% Cold-Play Offload" }
+                    div { "公网委托拉取测试" }
+                    div { "Singleflight · BLAKE3" }
                 }
             }
         }
@@ -53,27 +53,27 @@ pub(super) fn ConnectionFeatures() -> Element {
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "resilient-nat-mesh", "NAT 后韧性直连扩网" }
+                h3 { id: "resilient-nat-mesh", "NAT 穿透与直连扩网" }
                 p {
-                    "基于 rust-libp2p 0.56 的 AutoNAT + DCUtR + 限流 Relay v2（单隧道 128 KiB 仅用于打洞信令），Seed 宕机后自动向普通公网成员故障转移，不依赖昂贵的公网中继服务器。"
+                    "使用 rust-libp2p 的 AutoNAT、DCUtR 与限流 Relay v2（单隧道限制 128 KiB，仅用于打洞信令），引导节点离线后可自动切换至其他公网成员。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "delegated-origin-bridge", "通用委托拉取（Origin Bridge）" }
+                h3 { id: "delegated-origin-bridge", "群组委托拉取（Bridge）" }
                 p {
-                    "不再区分“边缘节点”，任意拥有外部源站可达性的普通 rvod-terminal 均可开启 --enable-bridge：通过 biscuit-auth 离线验票防白嫖，Singleflight 单次回源校验后立刻扩散给全群。"
+                    "具备外部源站可达性的节点可通过 --enable-bridge 为群组提供按需回源，结合 biscuit-auth 离线鉴权与 Singleflight 合并请求，拉取后经 P2P 在群内复用。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "zero-trust-verification", "零信任强校验与万能插座" }
+                h3 { id: "zero-trust-verification", "逐片校验与标准播放接口" }
                 p {
-                    "点播 256 KiB 分片落盘前强制 BLAKE3 校验，直播分片强制 Ed25519 主播验签；本地 :8031 提供标准 HTTP 206 与 HLS 接口，mpv、VLC 与浏览器直接播放和拖拽。"
+                    "点播 256 KiB 分片写入前校验 BLAKE3 哈希，直播分片校验主播 Ed25519 签名；本地 :8031 提供标准 HTTP 206 与 HLS 接口，兼容 mpv、VLC 与浏览器。"
                 }
             }
         }
@@ -85,43 +85,43 @@ pub(super) fn SavingsContent() -> Element {
     rsx! {
         div { class: "content-grid",
             div {
-                p { "ORIGIN OFFLOAD & SINGLEFLIGHT" }
+                p { "ORIGIN OFFLOAD" }
                 h2 { id: "offload-origin-bandwidth",
-                    "一次回源，全群复用。"
+                    "降低源站带宽消耗。"
                 }
                 p {
-                    "本地稀疏缓存、QUIC 邻居池与 Singleflight 合并回源协同工作：热门片源或跨境回源只需拉取一次，其余群成员全部走群内 P2P 直连复用。"
+                    "本地稀疏缓存、QUIC 邻居传输与 Singleflight 合并回源协同调度，减少对中心源站的重复拉取。"
                 }
                 a {
                     href: "https://github.com/qiuliw/rvod/blob/main/docs/API.md",
                     target: "_blank",
                     rel: "noopener noreferrer",
-                    "查看五层调度与 Bridge API "
+                    "查看接口文档 "
                     Icon { name: "arrow" }
                 }
             }
             div {
                 div {
                     div {
-                        p { "实测冷启动点播样本" }
+                        p { "测试样本" }
                         p { "720p H.264/AAC 尾部 moov MP4 · 4.15 MiB" }
                     }
                 }
                 div {
                     div {
                         div {
-                            p { "传统直连源站" }
-                            p { "100% 流量压向中心源站" }
+                            p { "直接回源" }
+                            p { "全部流量由源站承担" }
                         }
                         div {
                             p { "4,149 KiB" }
-                            p { "全量回源" }
+                            p { "100% 源站" }
                         }
                     }
                     div {
                         div {
-                            p { "Rvod 多源协同 · 16/16 BLAKE3 校验" }
-                            p { "起播加速 + 分片缓存 + P2P 邻居卸载" }
+                            p { "Rvod 多源协同" }
+                            p { "16/16 分片 BLAKE3 校验通过" }
                         }
                         div {
                             p { "468 KiB" }
@@ -130,11 +130,11 @@ pub(super) fn SavingsContent() -> Element {
                     }
                 }
                 div {
-                    p { "源站带宽卸载率" }
+                    p { "源站卸载比例" }
                     p { "88.4%" }
                 }
                 p {
-                    "以上为真实 6 进程端到端 MP4 冷启动实测数据；多跳直播与 Bridge 场景下，N 名群友并发拉取同一未缓存分片经 Singleflight 合并为 1 次回源。"
+                    "数据来自 6 进程冷启动 MP4 播放实测；群组 Bridge 场景下同一未缓存分片的并发请求经 Singleflight 合并为单次回源。"
                 }
             }
         }
@@ -144,9 +144,9 @@ pub(super) fn SavingsContent() -> Element {
 #[component]
 pub(super) fn OpenSourceCopy() -> Element {
     rsx! {
-        "Rvod（任播）全仓采用 "
-        a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GPL-3.0 开源协议" }
-        " 与 100% Safe Rust（#![forbid(unsafe_code)]）构建，内嵌 SQLite 3（WAL）零外部数据库依赖。支持纯 P2P 无中心自治组网，也可按需搭配可选的调度与固定区间缓存服务，不绑死任何云厂商。"
+        "Rvod 采用 "
+        a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GPL-3.0 协议" }
+        " 开源，使用 Safe Rust 编写，内嵌 SQLite 3（WAL 模式）。支持完全去中心化运行，也可按需搭配独立调度与缓存服务。"
     }
 }
 
@@ -157,11 +157,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "video" }
             div {
                 div {
-                    p { "多源协同点播加速" }
+                    p { "多源点播调度" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "按播放进度 play_pos 动态调度本地稀疏缓存、QUIC/HTTP/WebSocket 邻居、BitTorrent 与 WebSeed，自动优先拉取 MP4 尾 moov 索引。"
+                    "根据播放位置 play_pos 调度本地稀疏缓存、QUIC/HTTP/WebSocket 邻居、BitTorrent 与 WebSeed，优先拉取 MP4 尾 moov 索引。"
                 }
             }
         }
@@ -169,11 +169,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "access" }
             div {
                 div {
-                    p { "通用委托拉取 Bridge" }
+                    p { "委托拉取 Bridge" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "拥有外部源站可达性的群成员开启 --enable-bridge 后，替持 Biscuit 票据的受限群友按需 Singleflight 回源，并自动通过 P2P 扩散。"
+                    "开启 --enable-bridge 的节点可为持有效 Biscuit 票据的群组成员按需回源，缓存后经 PeerSliceAnnounce 扩散至群内节点。"
                 }
             }
         }
@@ -181,11 +181,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "sync" }
             div {
                 div {
-                    p { "多跳 P2P 直播与 HLS" }
+                    p { "多跳 P2P 直播" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "CoolStreaming 风格网格接力，主播 Ed25519 签名公告，观众边看边转发，多上游候选故障切换，原生输出标准 .m3u8 与连续流。"
+                    "主播通过 Ed25519 签名广播分片公告，观众校验后接力转发，维护多上游故障切换队列并输出标准 HLS 与连续流。"
                 }
             }
         }
@@ -193,11 +193,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "payments" }
             div {
                 div {
-                    p { "离线权限与私密群组" }
+                    p { "离线权限与私密频道" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "内置 biscuit-auth 实现离线签发、衰减转授权与 GossipSub 实时吊销，支持加密私密频道 Epoch 密钥轮换与踢人后保密。"
+                    "集成 biscuit-auth 支持离线签发、衰减委派与 GossipSub 吊销，私密群组支持 Epoch 密钥轮换与成员移除后前向保密。"
                 }
             }
         }
@@ -205,11 +205,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "ai" }
             div {
                 div {
-                    p { "去中心化群组片单与发现" }
+                    p { "群组片单与发现" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "基于群组 GossipSub 传播的 Ed25519 签名防回滚片单快照与社群推荐，结合本地标签实时重排，无需中心目录服务器即可发现内容。"
+                    "基于群组 GossipSub 传播 Ed25519 签名防回滚片单快照与成员推荐，支持本地标签重排，无需中心目录服务器。"
                 }
             }
         }
@@ -217,11 +217,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "devices" }
             div {
                 div {
-                    p { "小内存 VPS 与全平台" }
+                    p { "轻量容器化部署" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "单二进制常驻内存仅几十 MB，1 GB 双栈 VPS 即可稳定运行控制面与 Bridge；提供 amd64 / arm64 多架构 Docker 镜像。"
+                    "单二进制常驻内存仅数十 MB，1 GB 内存 VPS 即可稳定运行；提供 linux/amd64 与 linux/arm64 多架构镜像。"
                 }
             }
         }
@@ -259,27 +259,27 @@ pub(super) fn ProductionFeatures() -> Element {
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "cancellation-safe", "取消安全与前台优先" }
+                h3 { id: "cancellation-safe", "取消安全与带宽协调" }
                 p {
-                    "Singleflight 与调度并发槽由独立任务持有并释放，播放器高频拖拽绝不泄漏槽位；GlobalDownloadCoordinator 保障正在播放任务优先直通。"
+                    "Singleflight 与调度槽位由独立任务管理，客户端频繁拖拽不会造成资源泄漏；活跃播放任务享有优先下载带宽。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "storm-and-ssrf-guard", "防风暴与 SSRF 默认收敛" }
+                h3 { id: "storm-and-ssrf-guard", "限流与边界防护" }
                 p {
-                    "GossipSub 启用 Peer Scoring 与按节点 StormController 限流；Bridge 默认拦截回环与私网地址，支持源站白名单与 Biscuit 离线吊销。"
+                    "GossipSub 启用节点评分与按节点速率限制；Bridge 默认拦截回环及私网地址，支持源站白名单与 Biscuit 离线吊销。"
                 }
             }
         }
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "zero-unsafe-ci", "零 unsafe 与严格静态检查" }
+                h3 { id: "zero-unsafe-ci", "内存安全与完整测试" }
                 p {
-                    "全仓强制 #![forbid(unsafe_code)]，clippy -D warnings 零警告，覆盖 NAT、直播、Bridge、SQLite WAL 与 QUIC 的 24 项端到端测试全通。"
+                    "全仓启用 #![forbid(unsafe_code)] 与 clippy -D warnings，包含 24 项覆盖 NAT、直播、Bridge、SQLite 与 QUIC 的集成测试。"
                 }
             }
         }

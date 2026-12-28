@@ -18,33 +18,33 @@ pub fn Home() -> Element {
                         target: "_blank",
                         rel: "noopener noreferrer",
                         span { class: "release-tag", "v0.1" }
-                        "100% Safe Rust · 24/24 Tests Passing"
+                        "Safe Rust · 24/24 Tests Passing"
                         span { "↗" }
                     }
                     p { class: "eyebrow hero-eyebrow",
                         span { class: "tiny-cross", "+" }
-                        "Rvod（任播）· 去中心化流媒体加速 & P2P 直播引擎"
+                        "Rvod（任播）"
                     }
                     h1 {
-                        "NAT 阻断"
+                        "面向流媒体的"
                         br {}
-                        span { class: "break-word", "中心链路" }
-                        span { class: "accent", "，" }
+                        span { class: "break-word", "点对点" }
+                        span { class: "accent", "传输" }
                         br {}
-                        "直连网格 "
+                        "直连"
                         span { class: "instead",
-                            "自愈扩网"
+                            "网格"
                             span { class: "heading-dot", "." }
                         }
                     }
                     p { class: "hero-description",
-                        "基于 rust-libp2p 与 quinn 构建 NAT 后韧性直连网格，融合 BLAKE3 逐片校验、通用委托拉取（Bridge）与多跳 P2P 直播，本地 :8031 即插即播。"
+                        "基于 rust-libp2p 与 QUIC 构建的去中心化点播加速与多跳 P2P 直播引擎，本地提供标准 HTTP 206 与 HLS 接口。"
                     }
                     div { class: "hero-actions",
                         a {
                             class: "button primary",
                             href: "#start-building",
-                            "快速部署"
+                            "快速开始"
                             Icon { name: "arrow" }
                         }
                         a {
@@ -52,13 +52,13 @@ pub fn Home() -> Element {
                             href: "https://github.com/qiuliw/rvod",
                             target: "_blank",
                             rel: "noopener noreferrer",
-                            "GitHub 源码"
+                            "查看源码"
                             span { "↗" }
                         }
                     }
                     p { class: "hero-footnote",
                         span { class: "status-dot" }
-                        "#![forbid(unsafe_code)] · GPL-3.0 · 零外部数据库依赖"
+                        "GPL-3.0 · Rust · HTTP 206 & HLS"
                     }
                 }
                 Network {}
@@ -66,9 +66,9 @@ pub fn Home() -> Element {
             section { class: "intro-section wrap section-space", id: "how-it-works",
                 div { class: "section-heading",
                     h2 {
-                        "多路径自适应传输，"
+                        "在 NAT 之后，"
                         br {}
-                        em { "不依赖公网重中继。" }
+                        em { "直接建立连接。" }
                     }
                 }
                 div { class: "resilience-grid",
@@ -83,19 +83,19 @@ pub fn Home() -> Element {
                 div { class: "wrap",
                     div { class: "platform-heading",
                         div {
-                            p { class: "eyebrow", "单二进制无头内核，内嵌 SQLite 3 WAL，播放器通过 :8031 即插即播。" }
-                            h2 { "跨平台原生运行" }
+                            p { class: "eyebrow", "单二进制无头服务，内置 SQLite 3，本地 :8031 标准协议输出。" }
+                            h2 { "跨平台运行" }
                         }
                         span { class: "platform-spark", "aria-hidden": "true", "✳" }
                     }
                     div { class: "platform-grid",
                         for (label, file) in [
                             ("Linux", "Linux"),
-                            ("macOS / Apple", "Apple"),
+                            ("macOS", "Apple"),
                             ("Windows", "Windows"),
                             ("Raspberry Pi", "RaspberryPi"),
                             ("Android", "Android"),
-                            ("Browser HLS", "Browser"),
+                            ("Browser", "Browser"),
                         ]
                         {
                             div {
@@ -116,11 +116,11 @@ pub fn Home() -> Element {
             section { class: "open-section",
                 div { class: "open-content wrap",
                     div {
-                        p { class: "eyebrow", "GNU General Public License v3.0" }
+                        p { class: "eyebrow", "GPL-3.0" }
                         h2 {
-                            "开源自治，"
+                            "开放源码，"
                             br {}
-                            em { "永不锁死。" }
+                            em { "自主部署。" }
                         }
                     }
                     p { OpenSourceCopy {} }
@@ -129,15 +129,15 @@ pub fn Home() -> Element {
             section {
                 class: "solutions-section wrap section-space",
                 id: "solutions",
-                div { class: "section-label", "核心场景与架构能力" }
+                div { class: "section-label", "核心能力" }
                 div { class: "section-heading",
                     h2 {
-                        "普通节点即网络，"
+                        "适用于点播、"
                         br {}
-                        em { "按需插拔能力。" }
+                        em { "直播与群组分发。" }
                     }
                     Link { class: "text-link", to: Route::Protocols {},
-                        "查看 4-Crate 模块"
+                        "浏览全部模块"
                         span { "↗" }
                     }
                 }
@@ -145,19 +145,19 @@ pub fn Home() -> Element {
             }
             section { class: "production-section",
                 div { class: "wrap",
-                    div { class: "section-label", "实测工程底线" }
+                    div { class: "section-label", "工程规范" }
                     div { class: "section-heading",
                         h2 {
-                            "拒绝纸面参数，"
+                            "面向长期运行的"
                             br {}
-                            em { "混沌实验验证。" }
+                            em { "系统设计。" }
                         }
                         a {
                             class: "button primary",
                             href: "https://github.com/qiuliw/rvod",
                             target: "_blank",
                             rel: "noopener noreferrer",
-                            "查看测试与代码"
+                            "阅读文档"
                             Icon { name: "arrow" }
                         }
                     }
@@ -166,16 +166,16 @@ pub fn Home() -> Element {
             }
             CodeExamples {}
             section { class: "protocol-section wrap section-space",
-                div { class: "section-label", "4-Crate 100% Safe Rust" }
+                div { class: "section-label", "模块化架构" }
                 div { class: "section-heading",
                     div {
-                        h2 { "清晰克制的模块划分。" }
+                        h2 { "四个核心 Crate。" }
                         p {
-                            "控制面与数据面严格隔离，GossipSub 绝不传输大流量媒体字节，所有外部数据写盘前强制通过 BLAKE3 或 Ed25519 校验。"
+                            "控制面与数据面相互独立，按需组合协议与传输层。"
                         }
                     }
                     Link { to: Route::Protocols {}, class: "text-link",
-                        "全部模块"
+                        "查看全部"
                         span { "↗" }
                     }
                 }
@@ -199,18 +199,18 @@ pub fn Home() -> Element {
                 }
             }
             section { class: "closing wrap",
-                p { class: "eyebrow", "100% Safe Rust · HTTP 206 / HLS · Origin Bridge" }
+                p { class: "eyebrow", "Rust · QUIC · HTTP 206 · HLS" }
                 h2 {
-                    "立刻接入"
+                    "开始使用"
                     br {}
-                    em { "Rvod 网格。" }
+                    em { "Rvod。" }
                 }
                 a {
                     class: "button primary",
                     href: "https://github.com/qiuliw/rvod",
                     target: "_blank",
                     rel: "noopener noreferrer",
-                    "前往 GitHub"
+                    "访问 GitHub"
                     Icon { name: "arrow" }
                 }
                 span { class: "closing-star", "✳" }
@@ -229,21 +229,21 @@ fn CodeExamples() -> Element {
         section { class: "code-section wrap section-space", id: "start-building",
             div { class: "code-layout",
                 div { class: "code-copy",
-                    p { class: "eyebrow", "开箱即用 · Docker / 原生二进制" }
+                    p { class: "eyebrow", "Docker / 二进制部署" }
                     h2 {
                         "快速"
                         br {}
-                        em { "启动。" }
+                        em { "部署。" }
                     }
                     p {
-                        "从单机 Docker Compose 到公网 NAT 自治网格与 Biscuit 鉴权 Bridge，几条命令即可拉起。"
+                        "支持 Docker Compose 与独立二进制运行，无需额外数据库或外部运行时。"
                     }
                     a {
                         class: "text-link",
                         href: "https://github.com/qiuliw/rvod/blob/main/docs/INSTALL.md",
                         target: "_blank",
                         rel: "noopener noreferrer",
-                        "阅读完整安装指南"
+                        "安装指南"
                         span { "↗" }
                     }
                 }
@@ -306,7 +306,7 @@ fn CodeExamples() -> Element {
                     div { class: "code-status",
                         span {
                             i { class: "status-dot" }
-                            "rvod-terminal · HTTP 206 & HLS :8031"
+                            "rvod-terminal · :8031"
                         }
                         span { "UTF-8" }
                     }

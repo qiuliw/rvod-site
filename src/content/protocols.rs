@@ -29,7 +29,7 @@ pub(super) fn load() -> Vec<Protocol> {
         },
         Protocol {
             title: "rvod-server".into(),
-            tagline: "可选独立服务端：rvod-tracker 全局调度、rvod-edge 固定区间缓存（808 Need Cache）与自托管中继。".into(),
+            tagline: "可选独立服务端：rvod-tracker 调度服务、固定区间 Range 缓存服务与自托管中继。".into(),
             slug: "rvod-server".into(),
             repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-server".into(),
             href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-server".into(),

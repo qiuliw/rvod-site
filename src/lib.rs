@@ -67,15 +67,14 @@ fn Shell() -> Element {
         header { class: "site-header",
             div { class: "nav-inner",
                 Link { to: Route::Home {}, class: "wordmark", "aria-label": "Rvod home",
-                    img { src: "/img/logo/rvod-icon.svg", alt: "Rvod", width: 28, height: 34 }
-                    span { "Rvod" }
-                    span { class: "brand-cursor", "_" }
+                    img { src: "/img/logo/rvod-icon.svg", alt: "R", width: 24, height: 29 }
+                    span { "vod" }
                 }
                 nav { class: "desktop-nav", "aria-label": "Main navigation",
-                    a { href: "/#how-it-works", "韧性组网" }
+                    a { href: "/#how-it-works", "网络传输" }
                     Link { to: Route::Protocols {}, "核心模块" }
                     a { href: "/#start-building", "快速开始" }
-                    a { href: "/#solutions", "应用场景" }
+                    a { href: "/#solutions", "使用场景" }
                     a { href: "https://github.com/qiuliw/rvod", target: "_blank", rel: "noopener noreferrer", "GitHub" span { class: "external", "↗" } }
                 }
                 div { class: "nav-actions",
@@ -129,10 +128,10 @@ fn Footer() -> Element {
             div { class: "footer-main wrap",
                 div { class: "footer-brand",
                     Link { to: Route::Home {}, class: "wordmark",
-                        img { src: "/img/logo/rvod-icon.svg", alt: "Rvod", width: 28, height: 34 }
-                        span { "Rvod" }
+                        img { src: "/img/logo/rvod-icon.svg", alt: "R", width: 24, height: 29 }
+                        span { "vod" }
                     }
-                    p { "Rvod（任播）— 去中心化多源流媒体加速与 P2P 直播引擎。" }
+                    p { "去中心化流媒体加速与 P2P 直播引擎。" }
                     a { class: "mono footer-made", href: "https://github.com/n0-computer/iroh.computer", target: "_blank", rel: "noopener noreferrer", "Site template adapted from n0-computer/iroh.computer (CC-BY 4.0) ↗" }
                 }
                 div {
