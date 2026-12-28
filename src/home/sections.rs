@@ -157,11 +157,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "video" }
             div {
                 div {
-                    p { "多源点播调度" }
+                    p { "无公网 Tracker 磁力与视频优化" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "根据播放位置 play_pos 调度本地稀疏缓存、QUIC/HTTP/WebSocket 邻居、BitTorrent 与 WebSeed，优先拉取 MP4 尾 moov 索引。"
+                    "分享直接导出标准 magnet:? 磁力链接，不重复造 BT 策略；在群组内提供更快互助缓存、片头/尾 moov 倾斜与外网 Bridge 协助。"
                 }
             }
         }
