@@ -108,8 +108,8 @@ fn RvodWordmark() -> Element {
     rsx! {
         svg {
             class: "rvod-wordmark-svg",
-            view_box: "0 0 340 112",
-            width: 102,
+            view_box: "0 0 356 112",
+            width: 108,
             height: 34,
             fill: "none",
             "aria-label": "Rvod",
@@ -131,10 +131,10 @@ fn RvodWordmark() -> Element {
                 stroke_linecap: "round",
                 stroke_linejoin: "round",
                 fill: "none",
-                path { d: "M 86 44 L 114 101 L 142 44" }
-                circle { cx: "194", cy: "72.5", r: "28.5" }
-                circle { cx: "278", cy: "72.5", r: "28.5" }
-                path { d: "M 306.5 16 L 306.5 101" }
+                path { d: "M 100 44 L 128 101 L 156 44" }
+                circle { cx: "208", cy: "72.5", r: "28.5" }
+                circle { cx: "292", cy: "72.5", r: "28.5" }
+                path { d: "M 320.5 16 L 320.5 101" }
             }
         }
     }

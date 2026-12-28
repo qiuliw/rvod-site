@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 110" width="112" height="32" fill="none">
-  <!-- Unified Rvod wordmark: spiral-wave R from rvod-icon tightly kerned with geometric 'vod' -->
-  <g transform="translate(-14, -4) scale(0.51)" stroke="#0F766E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 112" width="108" height="34" fill="none">
+  <!-- Unified Rvod wordmark: spiral-wave R from rvod-icon balanced with geometric 'vod' -->
+  <g transform="translate(-14, -4) scale(0.51)" stroke="#0F766E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="
       M 46 210
       L 46 82
@@ -19,14 +19,10 @@
     <path d="M 68 158 Q 84 188 118 204" />
     <path d="M 64 188 Q 72 199 88 210" />
   </g>
-  <!-- Geometric 'vod' matching the exact round stroke language & baseline (y=103) -->
   <g stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- v -->
-    <path d="M 92 44 L 122 101 L 152 44" />
-    <!-- o -->
-    <circle cx="206" cy="72.5" r="29" />
-    <!-- d -->
-    <circle cx="292" cy="72.5" r="29" />
-    <path d="M 321 16 L 321 101" />
+    <path d="M 100 44 L 128 101 L 156 44" />
+    <circle cx="208" cy="72.5" r="28.5" />
+    <circle cx="292" cy="72.5" r="28.5" />
+    <path d="M 320.5 16 L 320.5 101" />
   </g>
 </svg>
