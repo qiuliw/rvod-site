@@ -169,9 +169,9 @@ pub fn Home() -> Element {
                 div { class: "section-label", "模块化架构" }
                 div { class: "section-heading",
                     div {
-                        h2 { "四个核心 Crate。" }
+                        h2 { "三个核心 Crate。" }
                         p {
-                            "控制面与数据面相互独立，按需组合协议与传输层。"
+                            "控制面、数据面与协议层相互独立，公网普通节点内置限流 Relay v2 与可选 Bridge，无需独立服务端即可自治组网。"
                         }
                     }
                     Link { to: Route::Protocols {}, class: "text-link",

@@ -172,7 +172,7 @@ fn Footer() -> Element {
                 div {
                     h3 { "架构" }
                     a { href: "/#how-it-works", "韧性直连组网" }
-                    Link { to: Route::Protocols {}, "4-Crate 模块" }
+                    Link { to: Route::Protocols {}, "核心模块" }
                     a { href: "/#start-building", "快速部署" }
                     a { href: "/#solutions", "应用场景" }
                 }

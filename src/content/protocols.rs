@@ -21,19 +21,11 @@ pub(super) fn load() -> Vec<Protocol> {
         },
         Protocol {
             title: "rvod-proto".into(),
-            tagline: "256 KiB BLAKE3 Manifest、rvod:// 内容寻址 URI、P2P 遥测结构与双 STUN / UPnP 原语。".into(),
+            tagline: "256 KiB BLAKE3 Manifest、标准 MagnetShareUri、扁平 ServerTier 与双 STUN / UPnP 原语。".into(),
             slug: "rvod-proto".into(),
             repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-proto".into(),
             href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-proto".into(),
             documentation: "https://github.com/qiuliw/rvod/blob/main/docs/CONFIGURATION.md".into(),
-        },
-        Protocol {
-            title: "rvod-server".into(),
-            tagline: "可选独立服务端：rvod-tracker 调度服务、固定区间 Range 缓存服务与自托管中继。".into(),
-            slug: "rvod-server".into(),
-            repository: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-server".into(),
-            href: "https://github.com/qiuliw/rvod/tree/main/crates/rvod-server".into(),
-            documentation: "https://github.com/qiuliw/rvod/blob/main/docs/INSTALL.md".into(),
         },
     ]
 }
