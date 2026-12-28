@@ -62,9 +62,9 @@ pub(super) fn ConnectionFeatures() -> Element {
         li {
             span { FeatureCheck {} }
             div {
-                h3 { id: "delegated-origin-bridge", "群组委托拉取（Bridge）" }
+                h3 { id: "delegated-origin-bridge", "群组委托桥接（Bridge）" }
                 p {
-                    "具备外部源站可达性的节点可通过 --enable-bridge 为群组提供按需回源，结合 biscuit-auth 离线鉴权与 Singleflight 合并请求，拉取后经 P2P 在群内复用。"
+                    "用朋友的 VPN 或外网出口一起看片：群内任一具备外部源站可达性的节点开启 --enable-bridge 后，结合 biscuit-auth 离线鉴权与 Singleflight 合并回源，拉取一次即可在群内 P2P 复用。"
                 }
             }
         }
@@ -169,11 +169,11 @@ pub(super) fn UseCaseCards() -> Element {
             UseCaseMark { kind: "access" }
             div {
                 div {
-                    p { "委托拉取 Bridge" }
+                    p { "用朋友 VPN 看片（Bridge）" }
                     Icon { name: "arrow" }
                 }
                 p {
-                    "开启 --enable-bridge 的节点可为持有效 Biscuit 票据的群组成员按需回源，缓存后经 PeerSliceAnnounce 扩散至群内节点。"
+                    "群内有外网或 VPN 出口的朋友开启 --enable-bridge 后，替持有效 Biscuit 票据的成员按需回源拉片，落盘后经 PeerSliceAnnounce 在群内 P2P 扩散，不重复消耗出口流量。"
                 }
             }
         }
