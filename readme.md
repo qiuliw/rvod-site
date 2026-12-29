@@ -1,3 +1,9 @@
+# 任播 Rvod
+
+[zaofan.org](https://zaofan.org/) 的源码与构建步骤见 [rvod](rvod/README.md)。在仓库根目录运行 `cargo run --locked --manifest-path rvod/Cargo.toml` 即可生成 `rvod/dist/`。下面保留上游项目的说明。
+
+---
+
 # iroh-computer
 
 A Dioxus web application.

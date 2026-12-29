@@ -1,0 +1,171 @@
+#piece-demo {
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 345px;
+  padding: 20px clamp(14px, 2.4vw, 32px) 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#piece-demo .piece-heading,
+#piece-demo .piece-controls,
+#piece-demo button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#piece-demo .piece-heading { justify-content: space-between; }
+#piece-demo .piece-total,
+#piece-demo .piece-time {
+  color: var(--muted);
+  font: 12px/1.5 var(--mono);
+  white-space: nowrap;
+}
+
+#piece-demo svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#piece-demo .piece-scene {
+  position: relative;
+  margin: 27px auto 0;
+  max-width: 530px;
+  color: var(--muted);
+}
+#piece-demo .piece-sources {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font-size: 13px;
+}
+#piece-demo .piece-sources svg {
+  display: block;
+  margin: 0 auto 6px;
+}
+#piece-demo .piece-sources .active { color: var(--accent); }
+#piece-demo .piece-sources .active:first-child { color: var(--green); }
+#piece-demo .piece-routes {
+  display: block;
+  width: 100%;
+  height: 66px;
+  margin: 8px auto -4px;
+  stroke: var(--line);
+}
+#piece-demo .piece-routes path { vector-effect: non-scaling-stroke; }
+#piece-demo .piece-routes path + path {
+  display: none;
+  stroke-dasharray: 4 96;
+  stroke-width: 4;
+}
+#piece-demo .piece-routes .active {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+#piece-demo .piece-routes .active:first-child { stroke: var(--green); }
+#piece-demo .piece-routes .active:not(:first-child) path + path {
+  display: block;
+  animation: piece-transfer .53s linear infinite;
+}
+#piece-demo .piece-routes .active:last-child path + path { animation-duration: .84s; }
+@keyframes piece-transfer { to { stroke-dashoffset: -100; } }
+#piece-demo .piece-receiver {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 40px;
+  margin: auto;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+}
+#piece-demo .piece-status {
+  margin: 10px 0;
+  color: var(--fg);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* The native slider sits above the cache map, with a full-height touch target. */
+#piece-demo .piece-seek { position: relative; height: 48px; }
+#piece-demo .piece-blocks {
+  position: absolute;
+  inset: 14px 3px;
+  display: flex;
+  gap: clamp(1px, .42cqw, 3px);
+}
+#piece-demo .piece-blocks i {
+  flex: 1;
+  background: var(--line);
+  border-radius: 2px;
+}
+#piece-demo .piece-blocks .cached {
+  background: color-mix(in srgb, var(--green) 74%, var(--panel));
+}
+#piece-demo .piece-blocks .fetching { background: var(--accent); }
+#piece-demo input {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+#piece-demo input::-webkit-slider-thumb {
+  appearance: none;
+  width: 6px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+#piece-demo input::-moz-range-thumb {
+  width: 6px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+#piece-demo button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#piece-demo button:hover { color: var(--accent); }
+#piece-demo button svg { width: 17px; height: 17px; }
+#piece-demo .piece-play svg { fill: var(--accent); stroke: none; }
+#piece-demo .piece-play:not(.playing) svg + svg,
+#piece-demo .piece-play.playing svg:first-child { display: none; }
+#piece-demo .piece-time { margin-left: 10px; }
+#piece-demo .piece-reset { margin-left: auto; }
+
+@container (max-width: 380px) {
+  #piece-demo .piece-sources,
+  #piece-demo .piece-heading,
+  #piece-demo .piece-controls { font-size: 12px; }
+  #piece-demo .piece-time { margin-left: 0; font-size: 11px; }
+  #piece-demo button { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #piece-demo .piece-routes .active:not(:first-child) path + path { animation: none; }
+}

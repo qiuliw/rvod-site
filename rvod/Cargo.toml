@@ -1,0 +1,12 @@
+[package]
+name = "rvod-home"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+blake3 = "1.8"
+dioxus = { version = "=0.7.10", default-features = false, features = ["macro", "html", "signals", "hooks"] }
+dioxus-ssr = "=0.7.10"
+
+[workspace]

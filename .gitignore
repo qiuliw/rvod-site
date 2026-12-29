@@ -3,3 +3,9 @@
 /node_modules/
 /.content-build/
 /test-results/
+
+/.replica/
+/.playwright-cli/
+/output/
+/rvod/target/
+/rvod/dist/
